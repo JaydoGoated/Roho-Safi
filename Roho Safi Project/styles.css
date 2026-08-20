@@ -1,0 +1,1173 @@
+/* =========================================
+   ROHO SAFI — MID-LEVEL DESIGN
+   Clean, calm and student-friendly
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: linear-gradient(135deg, #fff8f2 0%, #fff3e9 100%);
+    color: #3f2926;
+    line-height: 1.7;
+}
+
+/* Header */
+header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #b53d0d, #d85a27);
+    color: white;
+    text-align: center;
+    padding: 38px 20px 32px;
+    box-shadow: 0 5px 18px rgba(80, 35, 20, 0.15);
+}
+
+header::before,
+header::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+header::before {
+    width: 190px;
+    height: 190px;
+    top: -120px;
+    left: -60px;
+}
+
+header::after {
+    width: 250px;
+    height: 250px;
+    right: -100px;
+    bottom: -180px;
+}
+
+header h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 44px;
+    letter-spacing: 1px;
+}
+
+header p {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: 10px auto 22px;
+    font-size: 17px;
+}
+
+/* Navigation */
+nav {
+    position: relative;
+    z-index: 2;
+    margin-top: 15px;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 4px 5px;
+    padding: 9px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* Main */
+main {
+    width: 90%;
+    max-width: 980px;
+    margin: 40px auto;
+}
+
+/* Content cards */
+section {
+    position: relative;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid #f0c3a8;
+    box-shadow: 0 5px 18px rgba(70, 40, 30, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(70, 40, 30, 0.1);
+}
+
+section h2 {
+    color: #b53d0d;
+    margin: 0 0 12px;
+    font-size: 29px;
+}
+
+section h3 {
+    color: #8d3417;
+    margin-bottom: 8px;
+}
+
+section p {
+    font-size: 17px;
+}
+
+/* Add a small accent line under headings */
+section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 7px;
+    background: #e85d2c;
+    border-radius: 5px;
+}
+
+/* Links */
+a {
+    color: #a6320e;
+    font-weight: 600;
+}
+
+a:hover {
+    color: #7e250b;
+}
+
+/* Forms */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 2px solid #edc0a5;
+    border-radius: 9px;
+    font-family: "Times New Roman", serif;
+    font-size: 17px;
+    background-color: #fffdfb;
+    color: #3f2926;
+    transition: 0.2s ease;
+}
+
+select:hover {
+    border-color: #d9794d;
+}
+
+select:focus {
+    outline: 3px solid #f7d5c0;
+    border-color: #b53d0d;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e85d2c, #c1440e);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(193, 68, 14, 0.18);
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(193, 68, 14, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus {
+    outline: 3px solid #f4c7ad;
+    outline-offset: 2px;
+}
+
+/* Coping strategy and county result */
+#strategyOutput,
+#countyOutput {
+    margin-top: 22px;
+    padding: 21px;
+    background: linear-gradient(135deg, #fff5ec, #fffaf6);
+    border: 1px solid #f1c7ad;
+    border-left: 6px solid #c1440e;
+    border-radius: 10px;
+    min-height: 60px;
+    font-size: 17px;
+}
+
+#strategyOutput::before {
+    content: "Coping idea";
+    display: block;
+    margin-bottom: 6px;
+    color: #a6320e;
+    font-weight: bold;
+}
+
+#countyOutput::before {
+    content: "Support location";
+    display: block;
+    margin-bottom: 6px;
+    color: #a6320e;
+    font-weight: bold;
+}
+
+/* Location page */
+.support-card {
+    border-top: 4px solid #e85d2c;
+}
+
+.county-section {
+    background: linear-gradient(135deg, #ffffff, #fff8f2);
+    border: 2px solid #e9b391;
+}
+
+.county-section h2 {
+    font-size: 31px;
+}
+
+.helpline-card ol {
+    margin: 8px 0 20px;
+    padding-left: 28px;
+}
+
+.helpline-card li {
+    padding: 7px 0;
+    border-bottom: 1px dashed #efd0bf;
+}
+
+.helpline-card li:last-child {
+    border-bottom: none;
+}
+
+.help-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #c1440e, #e85d2c);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(193, 68, 14, 0.18);
+    transition: 0.2s ease;
+}
+
+.help-link:hover {
+    background: #a7370b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.important,
+.urgent-card {
+    background: linear-gradient(135deg, #fff0df, #fff7ee);
+    border: 2px solid #e8a16e;
+    border-left: 7px solid #c1440e;
+}
+
+.urgent-card h2 {
+    color: #9d2f0b;
+}
+
+/* Small text */
+.small {
+    font-size: 14px;
+    color: #6d5a55;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: linear-gradient(135deg, #a7370b, #c1440e);
+    color: white;
+    padding: 25px;
+    margin-top: 45px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 35px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    nav a {
+        display: block;
+        margin: 7px auto;
+        max-width: 230px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    section {
+        padding: 21px;
+        border-radius: 13px;
+    }
+
+    section:hover {
+        transform: none;
+    }
+
+    section h2,
+    .county-section h2 {
+        font-size: 25px;
+    }
+
+    section p,
+    #strategyOutput,
+    #countyOutput {
+        font-size: 16px;
+    }
+}
+
+
+/* County facility section */
+.section-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    background: #fff0e5;
+    color: #a6320e;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.facility-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.facility-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #c1440e, #f4a261, #e85d2c);
+}
+
+.facility-result {
+    margin-top: 22px;
+    padding: 24px;
+    background: linear-gradient(135deg, #fff7ef, #fff0e3);
+    border: 1px solid #efc2a5;
+    border-radius: 10px;
+    min-height: 90px;
+}
+
+.facility-result h3 {
+    margin: 6px 0 10px;
+    color: #a6320e;
+    font-size: 25px;
+}
+
+.result-label {
+    display: inline-block;
+    color: #6d5a55;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.result-tip {
+    padding: 12px;
+    border-radius: 7px;
+    background: white;
+}
+
+.facility-note {
+    margin-top: 15px;
+}
+
+
+/* Final navigation polish: top-left navigation */
+header {
+    position: relative;
+    padding-top: 75px;
+}
+
+nav {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.12);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    nav {
+        position: static;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+    }
+}
+
+
+/* ==============================
+   VIBRANT VISUAL POLISH
+   ============================== */
+
+:root {
+    --orange: #e85d2c;
+    --deep-orange: #c1440e;
+    --gold: #f4a261;
+    --peach: #fff0df;
+    --cream: #fff7f0;
+    --brown: #3f2926;
+    --green: #3a8f6b;
+    --blue: #4f7cac;
+}
+
+/* More lively page background */
+body {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(244, 162, 97, 0.16), transparent 24%),
+        radial-gradient(circle at 92% 85%, rgba(58, 143, 107, 0.12), transparent 25%),
+        #fff7f0;
+}
+
+/* Vibrant header */
+header {
+    background:
+        linear-gradient(135deg, #b9380d 0%, #e85d2c 55%, #f08a4b 100%);
+    box-shadow: 0 5px 18px rgba(117, 47, 25, 0.18);
+}
+
+/* Navigation feels more like real buttons */
+nav a {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 6px rgba(70, 30, 15, 0.12);
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 4px 10px rgba(70, 30, 15, 0.18);
+}
+
+/* Slightly more colourful cards */
+section {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #f2c4a6;
+    box-shadow: 0 5px 16px rgba(70, 40, 30, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(70, 40, 30, 0.11);
+}
+
+/* Small accent line at the top of cards */
+section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #e85d2c, #f4a261, #3a8f6b);
+}
+
+/* More visual headings */
+section h2 {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 3px;
+    margin-top: 4px;
+    border-radius: 5px;
+    background: #f4a261;
+}
+
+/* Inputs */
+select {
+    border: 2px solid #edc1a7;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+select:hover {
+    border-color: #e85d2c;
+}
+
+select:focus {
+    box-shadow: 0 0 0 4px rgba(232, 93, 44, 0.12);
+}
+
+/* Brighter buttons */
+button {
+    background: linear-gradient(135deg, #e85d2c, #c1440e);
+    box-shadow: 0 4px 9px rgba(193, 68, 14, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #f06b35, #b9380d);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 13px rgba(193, 68, 14, 0.25);
+}
+
+/* Coping strategy result */
+#strategyOutput {
+    background: linear-gradient(135deg, #fff3e8, #fffaf5);
+    border-left: 6px solid #e85d2c;
+    box-shadow: inset 0 0 0 1px rgba(244, 162, 97, 0.15);
+}
+
+/* Important information */
+.important {
+    background: linear-gradient(135deg, #fff0df, #fff8ef);
+    border-left-color: #f4a261;
+}
+
+/* Support/facility cards if present */
+.facility-card,
+.county-result,
+.support-card {
+    border: 1px solid #c9dfd4;
+    border-left: 5px solid #3a8f6b;
+    background: linear-gradient(135deg, #f3fbf7, #ffffff);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(58, 143, 107, 0.08);
+}
+
+/* Links get a little more colour */
+a {
+    transition: color 0.2s ease;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #8f2d0c, #c1440e);
+    box-shadow: 0 -4px 15px rgba(70, 30, 15, 0.1);
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+    section:hover {
+        transform: none;
+    }
+
+    button:hover {
+        transform: none;
+    }
+}
+
+
+/* Keep the normal navigation separate from the top-left coping button */
+@media (min-width: 701px) {
+    nav {
+        position: relative;
+        top: auto;
+        left: auto;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 18px;
+    }
+}
+
+/* =========================================
+   SIMPLE VISUAL UPDATE
+   Pictures + top-left coping button
+   ========================================= */
+
+.coping-top-button {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(70, 30, 15, 0.15);
+    transition: 0.2s ease;
+}
+
+.coping-top-button:hover,
+.coping-top-button:focus {
+    background: white;
+    color: #b53d0d !important;
+    transform: translateY(-2px);
+}
+
+.hero-section,
+.page-intro,
+.support-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #ffffff, #fff2e7);
+    border: 1px solid #f1c7ad;
+    padding: 32px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h2,
+.page-intro h2,
+.support-strip h2 {
+    font-size: 34px;
+    margin: 8px 0 12px;
+    color: #b53d0d;
+}
+
+.hero-text p,
+.page-intro p,
+.support-strip p {
+    max-width: 620px;
+}
+
+.hero-image,
+.page-image,
+.support-image {
+    width: 360px;
+    max-width: 42%;
+    height: auto;
+    border-radius: 22px;
+    box-shadow: 0 8px 22px rgba(70, 40, 30, 0.12);
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e85d2c, #c1440e);
+    color: white !important;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(193, 68, 14, 0.18);
+    transition: 0.2s ease;
+}
+
+.hero-button:hover {
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.green-button {
+    background: linear-gradient(135deg, #3a8f6b, #2d7658);
+}
+
+.page-intro {
+    background: linear-gradient(135deg, #ffffff, #f3fbf7);
+}
+
+.coping-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.coping-heading h2 {
+    margin-bottom: 0;
+}
+
+.small-illustration {
+    width: 155px;
+    border-radius: 16px;
+}
+
+.support-strip {
+    background: linear-gradient(135deg, #f3fbf7, #ffffff);
+    border: 1px solid #c9dfd4;
+}
+
+.support-strip h2 {
+    color: #3a8f6b;
+}
+
+.support-strip .section-badge {
+    background: #e8f4ee;
+    color: #2d7658;
+}
+
+.support-image {
+    width: 300px;
+}
+
+#coping {
+    scroll-margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    .coping-top-button {
+        top: 12px;
+        left: 12px;
+        font-size: 14px;
+        padding: 8px 11px;
+    }
+
+    header {
+        padding-top: 70px;
+    }
+
+    nav {
+        position: static;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    .hero-section,
+    .page-intro,
+    .support-strip {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-image,
+    .page-image,
+    .support-image {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-text h2,
+    .page-intro h2,
+    .support-strip h2 {
+        font-size: 28px;
+    }
+
+    .coping-heading {
+        align-items: flex-start;
+    }
+
+    .small-illustration {
+        width: 110px;
+    }
+}
+
+/* =========================================
+   REAL PHOTO + WELCOME PAGE POLISH
+   ========================================= */
+
+.coping-top-button {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    z-index: 20;
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.coping-top-button:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.hero-section,
+.page-intro,
+.support-strip {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #fffaf5, #f3fbf7);
+    border: 2px solid #e6c2aa;
+}
+
+.hero-image,
+.page-image,
+.support-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    box-shadow: 0 8px 20px rgba(63, 41, 38, 0.12);
+}
+
+.hero-text h2 {
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.hero-button,
+.landing-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e85d2c, #c1440e);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 12px rgba(193, 68, 14, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-button:hover,
+.landing-button:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(193, 68, 14, 0.28);
+}
+
+.green-button {
+    background: linear-gradient(135deg, #3a8f6b, #267354);
+}
+
+.coping-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.small-illustration {
+    width: 150px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.page-credit,
+.photo-credit {
+    font-size: 13px;
+    color: #6d5a55;
+}
+
+.page-credit {
+    margin: -12px 0 22px 5px;
+}
+
+.photo-credit a {
+    color: #7e4c38;
+}
+
+/* Welcome / front page */
+.landing-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(52, 35, 30, 0.38), rgba(52, 35, 30, 0.48)),
+        url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1800&q=85") center/cover fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.landing-main {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0;
+}
+
+.landing-card {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 560px;
+    padding: 0;
+    overflow: hidden;
+    background: rgba(255,255,255,0.96);
+    border: none;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+}
+
+.landing-card:hover {
+    transform: none;
+}
+
+.landing-content {
+    padding: 60px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.landing-content h1 {
+    color: #8f2d0c;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.05;
+    margin: 16px 0;
+}
+
+.landing-content p {
+    font-size: 18px;
+    max-width: 560px;
+}
+
+.landing-button {
+    align-self: flex-start;
+    font-size: 18px;
+    padding: 14px 25px;
+    margin-top: 18px;
+}
+
+.landing-note {
+    font-size: 14px !important;
+    color: #6d5a55;
+    margin-top: 15px;
+}
+
+.landing-photo-wrap {
+    position: relative;
+    min-height: 560px;
+}
+
+.landing-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+    display: block;
+}
+
+.landing-photo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(58,143,107,0.08));
+    pointer-events: none;
+}
+
+.landing-photo-wrap .photo-credit {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    z-index: 2;
+    color: white;
+    background: rgba(0,0,0,0.45);
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+.landing-photo-wrap .photo-credit a {
+    color: white;
+}
+
+@media (max-width: 700px) {
+    .hero-section,
+    .page-intro,
+    .support-strip,
+    .landing-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image,
+    .page-image,
+    .support-image {
+        height: 230px;
+    }
+
+    .hero-text h2 {
+        font-size: 31px;
+    }
+
+    .coping-heading {
+        align-items: flex-start;
+    }
+
+    .small-illustration {
+        width: 110px;
+        height: 90px;
+    }
+
+    .landing-page {
+        padding: 15px;
+    }
+
+    .landing-content {
+        padding: 40px 28px;
+    }
+
+    .landing-photo-wrap,
+    .landing-photo {
+        min-height: 300px;
+        height: 300px;
+    }
+}
+
+/* Deeper county facility information */
+.facility-info {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fcfa;
+    border-left: 4px solid #3a8f6b;
+    border-radius: 8px;
+}
+
+.facility-info h4 {
+    margin: 0 0 5px;
+    color: #2f7658;
+    font-size: 18px;
+}
+
+.facility-info p {
+    margin: 0 0 14px;
+}
+
+.facility-info p:last-child {
+    margin-bottom: 0;
+}
+
+#countyOutput a {
+    color: #2f7658;
+    font-weight: bold;
+}
+
+
+/* Emotions learning page */
+.emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.emotion-card {
+    background: #fffaf6;
+    border: 1px solid #f0c3a8;
+    border-left: 5px solid #e85d2c;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.emotion-card h3 {
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.emotion-card p {
+    font-size: 16px;
+    margin: 9px 0;
+}
+
+@media (max-width: 700px) {
+    .emotion-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Link to the emotions learning page after a coping strategy */
+.emotion-page-link {
+    margin-top: 18px;
+    padding: 18px;
+    text-align: center;
+    background: #f3fbf7;
+    border: 1px solid #c9dfd4;
+    border-radius: 12px;
+}
+
+.emotion-page-link p {
+    margin: 0 0 12px;
+    font-weight: bold;
+    color: #2f7658;
+}
+
+.emotion-page-link .hero-button {
+    display: inline-block;
+    text-decoration: none;
+}
